@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Community Event Portal
+</title>
+
+<link rel="stylesheet"
+href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+
+    <a href="help.html" target="_blank">
+        Help
+    </a>
+</nav>
+
+<!-- Main -->
+
+<section id="home">
+
+<div id="welcomeBanner" class="mainHeader">
+
+    <h1 style="color:#ffcc00;">
+
+        Welcome to Community Event Portal
+
+    </h1>
+
+    <p>
+        Join exciting community activities and events.
+    </p>
+
+    <p>
+
+    <span style="color:red; font-weight:bold;">
+
+        Register today and get free entry!
+
+    </span>
+
+    </p>
+
+    <p class="highlight">
+
+        Summer Festival Registrations Open
+
+    </p>
+
+</div>
+
+</section>
+
+<!-- Events -->
+
+<section id="events">
+
+<h2>Community Event Gallery</h2>
+
+<table>
+
+<tr>
+
+<td class="eventCard">
+
+<img src="images/music.jpg"
+class="event-img"
+alt="Music Event"
+title="Music Event"
+ondblclick="enlargeImage(this)">
+
+<p>Music Festival</p>
+
+</td>
+
+<td class="eventCard">
+
+<img src="images/food.jpg"
+class="event-img"
+alt="Food Event"
+title="Food Event"
+ondblclick="enlargeImage(this)">
+
+<p>Food Carnival</p>
+
+</td>
+
+<td class="eventCard">
+
+<img src="images/sports.jpg"
+class="event-img"
+alt="Sports Event"
+title="Sports Event"
+ondblclick="enlargeImage(this)">
+
+<p>Sports Meet</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="eventCard">
+
+<img src="images/dance.jpg"
+class="event-img"
+alt="Dance Event"
+title="Dance Event"
+ondblclick="enlargeImage(this)">
+
+<p>Dance Show</p>
+
+</td>
+
+<td class="eventCard">
+
+<img src="images/art.jpg"
+class="event-img"
+alt="Art Event"
+title="Art Event"
+ondblclick="enlargeImage(this)">
+
+<p>Art Exhibition</p>
+
+</td>
+
+<td class="eventCard">
+
+<img src="images/book.jpg"
+class="event-img"
+alt="Book Event"
+title="Book Event"
+ondblclick="enlargeImage(this)">
+
+<p>Book Fair</p>
+
+</td>
+
+</tr>
+
+</table>
+
+<!-- Dynamic JS Cards --> 
+<div id="dynamicEvents"></div>
+
+</section>
+
+<!-- Registration Form -->
+
+<section>
+
+<h2>Event Registration Form</h2>
+
+<form onsubmit="showMessage(event)">
+
+    <!-- Name -->
+
+    <input
+    type="text"
+    id="name"
+    name="name"
+    placeholder="Enter Name"
+    required
+    autofocus>
+
+    <br><br>
+
+    <!-- Email -->
+
+    <input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="Enter Email"
+    required>
+
+    <br><br>
+
+    <!-- Date -->
+
+    <input
+    type="date"
+    id="date"
+    name="date"
+    required>
+
+    <br><br>
+
+    <!-- Event Selection -->
+
+    <select
+    id="eventType"
+    name="eventType"
+    onchange="showFee()"
+    required>
+
+        <option value="">
+            Select Event
+        </option>
+
+        <option value="100">
+            Music Festival - ₹100
+        </option>
+
+        <option value="150">
+            Food Carnival - ₹150
+        </option>
+
+        <option value="200">
+            Sports Meet - ₹200
+        </option>
+
+        <option value="180">
+            Dance Show - ₹180
+        </option>
+
+        <option value="300">
+            Art Exhibition - ₹300
+        </option>
+
+        <option value="120">
+            Book Fair - ₹120
+        </option>
+
+    </select>
+
+    <p id="fee"></p>
+
+    <!-- Phone -->
+
+    <input
+    type="tel"
+    id="phone"
+    name="phone"
+    placeholder="Enter Phone Number"
+    onblur="validatePhone()"
+    required>
+    <p id="phoneError"></p>
+
+    <br><br>
+
+    <!-- Feedback -->
+
+    <textarea
+    id="feedback"
+    name="feedback"
+    placeholder="Enter Feedback"
+    onkeyup="countCharacters()">
+    </textarea>
+
+    <!-- Character Count -->
+
+    <p>
+
+        Characters:
+        <span id="count">0</span>
+
+    </p>
+
+    <br>
+
+    <!-- Buttons -->
+
+    <button
+    type="submit"
+    id="registerBtn">
+
+        Register
+
+    </button>
+
+    <button
+    type="button"
+    onclick="clearPreferences()">
+
+        Clear Preferences
+
+    </button>
+
+    <br><br>
+
+    <!-- Output Message -->
+
+    <output id="msg"></output>
+
+</form>
+
+</section>
+
+<!-- Loading Message --> 
+<p id="loading"></p>
+
+<!-- Video -->
+
+<section>
+
+<h2>Promo Video</h2>
+
+<video width="500"
+controls
+oncanplay="videoReady()">
+
+    <source src="videos/promo.mp4"
+    type="video/mp4">
+
+</video>
+
+<p id="videoMsg"></p>
+
+</section>
+
+<!-- Geolocation -->
+
+<section>
+
+<h2>Find Nearby Events</h2>
+
+<div style="text-align:center;">
+
+<button onclick="findLocation()">
+    Find Nearby Events
+</button>
+
+<div id="location"></div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Upcoming Activities</h2>
+
+<ul class="activityList">
+
+<li>Music Festival</li>
+
+<li>Food Carnival</li>
+
+<li>Sports Meet</li>
+
+<li>Dance Show</li>
+
+<li>Art Exhibition</li>
+
+<li>Book Fair</li>
+
+</ul>
+
+</section>
+
+<section>
+
+<h2>Visibility Example</h2>
+
+<p class="hiddenText">
+This text uses visibility hidden
+</p>
+
+<p class="noneText">
+This text uses display none
+</p>
+
+<p>
+Visible text example
+</p>
+
+</section>
+
+<section class="news">
+
+<h2>Community News</h2>
+
+<p>
+
+The Community Event Portal helps residents connect through
+music festivals, sports meets, food carnivals, dance shows,
+art exhibitions, and book fairs.
+
+Citizens can register online, watch promo videos,
+save event preferences, and locate nearby events easily.
+
+The portal provides a simple and interactive way
+for the local community to participate in exciting
+activities and improve social engagement.
+
+</p>
+
+</section>
+
+<!-- Footer -->
+
+<footer id="contact">
+
+    <h3>Contact Us</h3>
+
+    <p>Email: support@gmail.com</p>
+
+    <p>© 2026 Community Event Portal</p>
+
+</footer>
+
+<script src="main.js"></script>
+
+</body>
+</html>
